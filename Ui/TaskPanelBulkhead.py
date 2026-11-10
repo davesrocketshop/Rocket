@@ -138,6 +138,9 @@ class _BulkheadDialog(QDialog):
         self.holeGroup = QtGui.QGroupBox(translate('Rocket', "Holes"), self)
         self.holeGroup.setCheckable(True)
 
+        self.autoHoleCheckbox = QtGui.QCheckBox(translate('Rocket', "auto"), self)
+        self.autoHoleCheckbox.setCheckState(QtCore.Qt.Unchecked)
+
         self.holeDiameterLabel = QtGui.QLabel(translate('Rocket', "Diameter"), self)
 
         self.holeDiameterInput = ui.createWidget("Gui::InputField")
@@ -215,6 +218,9 @@ class _BulkheadDialog(QDialog):
         # Hole group
         row = 0
         layout = QGridLayout()
+
+        layout.addWidget(self.autoHoleCheckbox, row, 1)
+        row += 1
 
         layout.addWidget(self.holeDiameterLabel, row, 0)
         layout.addWidget(self.holeDiameterInput, row, 1)
@@ -310,6 +316,7 @@ class TaskPanelBulkhead:
         self._bulkForm.stepReverseCheckbox.toggled.connect(self.onStepReverse)
 
         self._bulkForm.holeGroup.toggled.connect(self.onHole)
+        self._bulkForm.autoHoleCheckbox.toggled.connect(self.onHoleAutomatic)
         self._bulkForm.holeDiameterInput.textEdited.connect(self.onHoleDiameter)
         self._bulkForm.holeCenterInput.textEdited.connect(self.onHoleCenter)
         self._bulkForm.holeCountSpinBox.valueChanged.connect(self.onHoleCount)
@@ -347,6 +354,7 @@ class TaskPanelBulkhead:
         self._obj.StepReverse = self._bulkForm.stepReverseCheckbox.isChecked()
 
         self._obj.Holes = self._bulkForm.holeGroup.isChecked()
+        self._obj.HolesAutomatic = self._bulkForm.autoHoleCheckbox.isChecked()
         self._obj.HoleDiameter = self._bulkForm.holeDiameterInput.text()
         self._obj.HoleCenter = self._bulkForm.holeCenterInput.text()
         self._obj.HoleCount = self._bulkForm.holeCountSpinBox.value()
@@ -378,6 +386,7 @@ class TaskPanelBulkhead:
         self._bulkForm.stepReverseCheckbox.setChecked(self._obj.StepReverse)
 
         self._bulkForm.holeGroup.setChecked(self._obj.Holes)
+        self._bulkForm.autoHoleCheckbox.setChecked(self._obj.HolesAutomatic)
         self._bulkForm.holeDiameterInput.setText(self._obj.HoleDiameter.UserString)
         self._bulkForm.holeCenterInput.setText(self._obj.HoleCenter.UserString)
         self._bulkForm.holeCountSpinBox.setValue(self._obj.HoleCount)
@@ -505,13 +514,21 @@ class TaskPanelBulkhead:
         self._obj.Proxy.execute(self._obj)
 
     def _setHoleState(self):
-        self._bulkForm.holeDiameterInput.setEnabled(self._obj.Holes)
-        self._bulkForm.holeCenterInput.setEnabled(self._obj.Holes)
-        self._bulkForm.holeCountSpinBox.setEnabled(self._obj.Holes)
-        self._bulkForm.holeOffsetInput.setEnabled(self._obj.Holes)
+        enabled = self._obj.Holes and not self._obj.HolesAutomatic
+        self._bulkForm.holeDiameterInput.setEnabled(enabled)
+        self._bulkForm.holeCenterInput.setEnabled(enabled)
+        self._bulkForm.holeCountSpinBox.setEnabled(enabled)
+        self._bulkForm.holeOffsetInput.setEnabled(enabled)
 
     def onHole(self, value):
         self._obj.Holes = self._bulkForm.holeGroup.isChecked()
+        self._setHoleState()
+
+        self._obj.Proxy.execute(self._obj)
+        self.setEdited()
+
+    def onHoleAutomatic(self, value):
+        self._obj.HolesAutomatic = value
         self._setHoleState()
 
         self._obj.Proxy.execute(self._obj)

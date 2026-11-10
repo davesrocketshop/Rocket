@@ -103,10 +103,10 @@ class RocketComponent(RocketComponentShapeless):
     def convertMaterialAndAppearance(self, obj : Any) -> None:
         prog1_1 = checkProgramVersion(1, 1)
         file1_1 = isFileVersion(1, 1)
-        if hasattr(obj, "Material"):
+        if hasattr(obj, "Material") and obj.Material is not None:
             self.convertMaterial(obj, obj.Material)
             obj.removeProperty("Material")
-        if hasattr(obj, "ViewObject"):
+        if hasattr(obj, "ViewObject") and obj.ViewObject is not None:
             if not hasattr(obj.ViewObject, "ShapeAppearance"):
                 mat = FreeCAD.Material()
                 if hasattr(obj.ViewObject, "ShapeMaterial"):

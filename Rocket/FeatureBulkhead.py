@@ -58,6 +58,8 @@ class FeatureBulkhead(RadiusRingComponent):
 
         if not hasattr(obj, 'Holes'):
             obj.addProperty('App::PropertyBool', 'Holes', 'RocketComponent', translate('App::Property', 'Bulkheads may have holes for attaching eyebolts or retainers')).Holes = False
+        if not hasattr(obj, 'HolesAutomatic'):
+            obj.addProperty('App::PropertyBool', 'HolesAutomatic', 'RocketComponent', translate('App::Property', 'Automatically position holes based on interior body tube placement')).HolesAutomatic = False
         if not hasattr(obj, 'HoleDiameter'):
             obj.addProperty('App::PropertyLength', 'HoleDiameter', 'RocketComponent', translate('App::Property', 'Hole diameter')).HoleDiameter = 5.0
         if not hasattr(obj, 'HoleCenter'):

@@ -314,8 +314,9 @@ class FeatureInnerTube(ThicknessRingComponent, Clusterable, AxialPositionable, B
 
     def getInstanceOffsets(self) -> list[FreeCAD.Vector]:
         points = self.getClusterPoints()
-        list = [FreeCAD.Vector(point.x, point.y, point.z) for point in points]
-        return list
+        # list = [FreeCAD.Vector(point.x, point.y, point.z) for point in points]
+        # return list
+        return points
 
     def getMotorOverhang(self) -> float:
         return float(self._obj.Overhang) / self.getScale()
