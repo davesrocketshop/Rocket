@@ -14,7 +14,6 @@
     <version>5.1.2</version>
     <date>2026-7-17</date>
 
-
     <!--[ Dependencies : Internal ]――――――――――――――――――――――――――――――――――――――――――-->
 
     <depend type = 'internal' >meshpart</depend>
@@ -50,6 +49,13 @@
         version_gte = '2.4.1'
         type = 'python'
     >numpy</depend>
+
+    
+    <depend
+        version_gte = '1.11.4'
+        type = 'python'
+    >scipy</depend>
+
 
     <!--[ Info ]―――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――-->
 
