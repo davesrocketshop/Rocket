@@ -270,7 +270,8 @@ def getShapeHandler(fin):
 class StripMesh(GmshTools):
 
     def __init__(self, gmsh_mesh_obj, analysis=None):
-        super().__init__(gmsh_mesh_obj, analysis)
+        # super().__init__(gmsh_mesh_obj, analysis)
+        super().__init__(gmsh_mesh_obj)
 
     def create_mesh(self):
         error = ""
